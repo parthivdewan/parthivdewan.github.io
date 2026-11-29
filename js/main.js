@@ -461,3 +461,35 @@
     v.focus();
   });
 })();
+
+// Nav pass, 29 Nov 2026: the phone menu opens from the pill and closes on
+// a link, on Escape, or when the screen grows past the phone layout.
+(function () {
+  var header = document.querySelector(".site-header");
+  if (!header) return;
+  var btn = header.querySelector(".menu-btn");
+  var panel = header.querySelector(".nav-panel");
+  if (!btn || !panel) return;
+  var root = document.documentElement;
+  function set(open) {
+    header.classList.toggle("is-open", open);
+    root.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    panel.hidden = !open;
+    if (open) {
+      var first = panel.querySelector("a");
+      if (first) first.focus({ preventScroll: true });
+    }
+  }
+  btn.addEventListener("click", function () { set(!header.classList.contains("is-open")); });
+  panel.addEventListener("click", function (e) {
+    if (e.target.closest && e.target.closest("a")) set(false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && header.classList.contains("is-open")) { set(false); btn.focus(); }
+  });
+  var mq = window.matchMedia("(min-width: 48em)");
+  var onChange = function () { if (mq.matches) set(false); };
+  if (mq.addEventListener) mq.addEventListener("change", onChange); else if (mq.addListener) mq.addListener(onChange);
+})();

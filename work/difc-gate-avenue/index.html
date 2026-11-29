@@ -2,6 +2,7 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
+  <meta name="theme-color" content="#000000">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DIFC Gate Avenue, Parthiv Dewan</title>
   <meta name="description" content="The brief was to build and promote DIFC’s Gate Avenue campaign. I produced it on a budget of around 250K, covering film, digital content and imagery for the websites, as well as media buying spots.">
@@ -23,13 +24,24 @@
   <header class="site-header">
     <div class="bar">
       <a class="wordmark" href="../../">Parthiv Dewan</a>
-      <nav aria-label="Sections">
+      <nav class="nav-links" aria-label="Sections">
         <a href="../../#work">Work</a>
-        <a href="../../work/haba/">Haba</a>
+        <a href="../../#about">About</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Contact</a>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu"><span class="hamburger" aria-hidden="true"></span></button>
+    </div>
+    <div class="nav-panel" id="site-menu" hidden>
+      <nav class="overlay-links" aria-label="Menu">
+        <a href="../../#work">Work</a>
         <a href="../../#about">About</a>
         <a href="#contact">Contact</a>
-        <a href="../../assets/Parthiv_Dewan_CV.pdf" download>CV</a>
       </nav>
+      <div class="overlay-foot">
+        <p class="overlay-rule">Hiring a Creative Director?</p>
+        <a class="overlay-mail" href="mailto:parthivdewan@gmail.com">parthivdewan@gmail.com</a>
+        <p class="overlay-small"><a href="https://www.linkedin.com/in/parthivdewan/" rel="noopener noreferrer">LinkedIn</a> <a href="../../assets/Parthiv_Dewan_CV.pdf" download>Download CV</a></p>
+      </div>
     </div>
   </header>
   <main id="main" class="case">
@@ -72,7 +84,7 @@
       </div>
     </nav>
   </main>
-  <footer class="case-foot" id="contact">
+  <footer class="case-foot" data-theme="dark" id="contact">
     <p class="case-foot-line">Hiring a Creative Director? Full time, contract or fractional, I’d like to hear about it.</p>
     <a class="contact-email" href="mailto:parthivdewan@gmail.com">parthivdewan@<wbr>gmail.com</a>
     <p class="contact-links">

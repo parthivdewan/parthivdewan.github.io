@@ -1,5 +1,5 @@
 /* Parthiv Dewan portfolio, v2 mockup
-   Palette is locked: #000, #FFF, #535353, #7C7B7B (large text only), #D4D4D4, #F1F1F1.
+   Palette is locked: #000, #FFF (black pages since 29 Nov 2026, see the Dark pass at the end), #535353, #7C7B7B (large text only), #D4D4D4, #F1F1F1.
    Inter Tight 300 (display only), 400, 500. One radius: 0, everywhere.
    Type and space are Utopia fluid tokens: 360 to 1440 viewport, 18 to 20 base, 1.2 to 1.333.
    Rule of thumb for space: inside a group < between items < between groups < between chapters. */
@@ -2068,3 +2068,219 @@ html.intro-skipped .intro {
 @media (min-width: 56.25em) {
   .about { grid-template-rows: auto 1fr; }
 }
+
+/* ---- Nav pass, 29 Nov 2026: one floating pill, after haba.agency ----
+   Name on the left, two links, one call to action. Everything else
+   (CV, LinkedIn, PDF) lives in the contact footer and the phone menu. */
+.site-header {
+  position: fixed;
+  top: var(--space-s);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  width: max-content;
+  max-width: calc(100% - 2 * var(--page-pad));
+  background: rgba(20, 20, 20, 0.72);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 999px;
+  color: #FFF;
+}
+.site-header .bar {
+  width: auto;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 0 22px;
+  min-height: 46px;
+}
+.site-header .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #FFF;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+}
+.site-header .nav-links {
+  display: flex;
+  gap: 28px;
+}
+.site-header .nav-links a,
+.site-header .nav-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+  text-decoration: none;
+  transition: color 0.2s var(--ease-out);
+}
+.site-header .nav-cta,
+.site-header .nav-links a:hover,
+.site-header .nav-cta:hover,
+.site-header .wordmark:hover {
+  color: #FFF;
+  text-decoration: none;
+}
+.site-header a:focus-visible,
+.site-header button:focus-visible {
+  outline: 2px solid #FFF;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #FFF;
+  cursor: pointer;
+}
+.hamburger,
+.hamburger::before,
+.hamburger::after {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.35s var(--ease-out), top 0.35s var(--ease-out), background 0.2s;
+}
+.hamburger { position: relative; }
+.hamburger::before,
+.hamburger::after { content: ""; position: absolute; left: 0; }
+.hamburger::before { top: -5px; }
+.hamburger::after { top: 5px; }
+.site-header.is-open .hamburger { background: transparent; }
+.site-header.is-open .hamburger::before { top: 0; transform: rotate(45deg); }
+.site-header.is-open .hamburger::after { top: 0; transform: rotate(-45deg); }
+.nav-panel[hidden] { display: none; }
+
+/* Anchors land below the pill. */
+[id] { scroll-margin-top: 5.5rem; }
+/* The pill floats, so the first block needs its own room at the top. */
+.case { padding-top: calc(var(--space-xl-3xl) + 3.5rem); }
+.hero { padding-top: calc(var(--section-space) + 2rem); }
+
+@media (max-width: 47.99em) {
+  .site-header .nav-links,
+  .site-header .nav-cta { display: none; }
+  .menu-btn { display: inline-flex; }
+  .site-header .bar {
+    gap: 12px;
+    padding: 8px 8px 8px 18px;
+    min-height: 0;
+  }
+  .site-header.is-open {
+    top: var(--space-s);
+    width: calc(100% - 2rem);
+    max-width: none;
+    height: calc(100svh - 2 * var(--space-s));
+    border-radius: 28px;
+    display: flex;
+    flex-direction: column;
+    background: rgba(10, 10, 10, 0.96);
+  }
+  .site-header.is-open .bar { justify-content: space-between; }
+  .nav-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: var(--space-xl) 20px 22px;
+    animation: panel-in 0.35s var(--ease-out) both;
+  }
+  .overlay-links {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .overlay-links a {
+    color: #FFF;
+    font-size: var(--step-4);
+    font-weight: 500;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    text-decoration: none;
+  }
+  .overlay-foot { display: grid; gap: var(--space-2xs); }
+  .overlay-rule {
+    margin: 0;
+    font-size: var(--step-2);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .overlay-mail { color: #D4D4D4; text-decoration: none; font-size: var(--step-0); }
+  .overlay-small { display: flex; gap: var(--space-m); margin: var(--space-2xs) 0 0; }
+  .overlay-small a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: var(--step--1);
+    text-decoration: none;
+  }
+  html.menu-open { overflow: hidden; }
+}
+@keyframes panel-in { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .nav-panel { animation: none; }
+  .hamburger, .hamburger::before, .hamburger::after { transition: none; }
+}
+
+/* ---- Dark pass, 29 Nov 2026: black pages, white type, after haba.agency ----
+   The tokens keep their old names but swap roles: --white is now the page,
+   --black is now the type. Greys: #D4D4D4 for reading text, #7C7B7B for
+   labels and captions (5:1 on black), #535353 for hairlines only. */
+:root {
+  color-scheme: dark;
+  --black: #FFF;
+  --white: #000;
+  --grey-1: #7C7B7B;
+  --grey-2: #7C7B7B;
+  --grey-3: #535353;
+  --grey-4: #000;
+}
+html { background: #000; }
+.hero-sub,
+.about-bio,
+.case-tone { color: #D4D4D4; }
+
+/* Blocks that were black on white stay black, with a hairline on top. */
+.contact,
+.case-foot {
+  background: #000;
+  color: #FFF;
+  border-top: 1px solid #535353;
+}
+.contact :focus-visible,
+.case-foot :focus-visible { outline-color: #FFF; }
+.contact-small { color: #D4D4D4; }
+.contact-small:hover { color: #FFF; }
+
+/* Film frames stay black. */
+.intro-window,
+.intro-film,
+.yt-facade,
+.yt-frame,
+.reel-frame,
+.sheet::backdrop { background: #000; }
+.intro.is-on-black .intro-titles-prefix,
+.intro.is-on-black .intro-view { color: #D4D4D4; }
+.intro.is-on-black .intro-role,
+.intro.is-on-black .intro-view:hover { color: #FFF; }
+.intro.is-on-black :focus-visible { outline-color: #FFF; }
