@@ -2016,3 +2016,55 @@ html.intro-skipped .intro {
   .kz .kz-board-fig, .case-section--wide > .kz-note { grid-column: 1 / -1; }
   .kz .kz-board-fig { order: 2; }
 }
+
+/* Flow pass, 29 Nov 2026. Case pager: the next case leads, previous and
+   the count sit quietly underneath, so every case hands on to the next. */
+.case-pager {
+  display: grid;
+  gap: var(--space-l);
+  padding-block: var(--space-l-2xl) var(--space-xl-3xl);
+  border-top: 1px solid var(--grey-3);
+}
+.case-pager a { text-decoration: none; }
+.case-pager-next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2xs);
+  justify-self: start;
+}
+.case-pager-next:hover .case-next-name,
+.case-pager-prev:hover .case-pager-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.12em;
+}
+.case-pager-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-s) var(--space-m);
+}
+.case-pager-prev {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2xs);
+  min-height: 44px;
+}
+.case-pager-name { font-size: var(--step-0); }
+.case-pager-count {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-m);
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--grey-1);
+}
+.case-pager-count .text-link { font-size: var(--step-0); color: var(--black); }
+
+/* Now: Haba closes the work, just before About. */
+.work--now { margin-top: var(--section-space); }
+/* About: the bio sits right under the lead instead of drifting down. */
+@media (min-width: 56.25em) {
+  .about { grid-template-rows: auto 1fr; }
+}
