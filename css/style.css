@@ -1164,8 +1164,8 @@ html.intro-skipped .intro {
 
 .js .reveal {
   opacity: 0;
-  transform: translateY(var(--space-s));
-  transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out);
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-motion, cubic-bezier(0.22, 1, 0.36, 1)), transform 0.7s var(--ease-motion, cubic-bezier(0.22, 1, 0.36, 1));
 }
 
 .js .reveal.is-in {
@@ -2121,7 +2121,7 @@ html.intro-skipped .intro {
   line-height: 1.45;
   color: rgba(255, 255, 255, 0.72);
   text-decoration: none;
-  transition: color 0.2s var(--ease-out);
+  transition: color 0.2s var(--ease-motion, var(--ease-out));
 }
 .site-header .nav-cta,
 .site-header .nav-links a:hover,
@@ -2284,3 +2284,135 @@ html { background: #000; }
 .intro.is-on-black .intro-role,
 .intro.is-on-black .intro-view:hover { color: #FFF; }
 .intro.is-on-black :focus-visible { outline-color: #FFF; }
+
+/* ---- Motion pass, 1 Dec 2026: Lenis, ink, a quieter reveal, a wider nav ----
+   One ease everywhere: cubic-bezier(0.22, 1, 0.36, 1). Hidden states only apply
+   once html.motion-ready is set, so the page is visible without JS. */
+:root { --ease-motion: cubic-bezier(0.22, 1, 0.36, 1); }
+
+/* Lenis 1.3.30, vendored. The iframe rule is left out so film embeds stay clickable. */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }
+
+@keyframes nav-in {
+  from { opacity: 0; transform: translateX(-50%) translateY(-8px); }
+  to { opacity: 1; transform: translateX(-50%); }
+}
+.site-header {
+  width: calc(100% - 2 * var(--page-pad));
+  max-width: var(--max);
+  animation: nav-in 0.6s var(--ease-motion) backwards;
+  transition: width 0.55s var(--ease-motion), top 0.55s var(--ease-motion), height 0.55s var(--ease-motion), border-radius 0.55s var(--ease-motion), background-color 0.55s var(--ease-motion), padding 0.55s var(--ease-motion);
+}
+html:not(.intro-skipped) body:has(> .intro) .site-header { animation: none; opacity: 0; }
+.site-header .bar,
+.site-header .wordmark,
+.site-header .nav-links {
+  transition: padding 0.55s var(--ease-motion), min-height 0.55s var(--ease-motion), font-size 0.55s var(--ease-motion), gap 0.55s var(--ease-motion);
+}
+.site-header:not(.is-open) .bar {
+  justify-content: space-between;
+  min-height: 60px;
+  padding-inline: 30px;
+}
+.site-header:not(.is-open) .wordmark { font-size: 1.125rem; }
+.site-header:not(.is-open) .nav-links { gap: 40px; }
+html.nav-compact .site-header:not(.is-open),
+.site-header.nav-measure {
+  width: var(--pill-w, max-content);
+  max-width: calc(100% - 2 * var(--page-pad));
+  top: var(--space-s);
+}
+html.nav-compact .site-header:not(.is-open) .bar,
+.site-header.nav-measure .bar {
+  justify-content: flex-start;
+  min-height: 46px;
+  padding: 0 22px;
+  gap: 28px;
+}
+html.nav-compact .site-header:not(.is-open) .wordmark,
+.site-header.nav-measure .wordmark { font-size: 1rem; }
+html.nav-compact .site-header:not(.is-open) .nav-links,
+.site-header.nav-measure .nav-links { gap: 28px; }
+.site-header.nav-measure { width: max-content !important; transition: none !important; }
+.site-header.nav-measure * { transition: none !important; }
+@media (max-width: 47.99em) {
+  .site-header:not(.is-open) { top: var(--space-s); }
+  .site-header:not(.is-open) .bar { min-height: 0; padding: 10px 12px 10px 22px; }
+  .site-header:not(.is-open) .wordmark { font-size: 1.0625rem; }
+  html.nav-compact .site-header:not(.is-open) .bar,
+  .site-header.nav-measure .bar { padding: 8px 8px 8px 18px; gap: 12px; }
+  html.nav-compact .site-header:not(.is-open) .wordmark,
+  .site-header.nav-measure .wordmark { font-size: 1rem; }
+  .hero { padding-top: calc(var(--section-space) + 3.5rem); }
+  .case { padding-top: calc(var(--space-xl-3xl) + 5rem); }
+  html:not(.js) .menu-btn { display: none; }
+  html:not(.js) .site-header .nav-links { display: flex; gap: 18px; }
+}
+
+/* Ink: words start grey and turn white as they come up the page. */
+html.motion-ready .ink-word {
+  color: #7C7B7B;
+}
+@supports (animation-timeline: view()) {
+  html.motion-ready .ink-word {
+    animation: ink-fill linear both;
+    animation-timeline: view();
+    animation-range: cover 8% cover 42%;
+  }
+}
+@keyframes ink-fill {
+  from { color: #7C7B7B; }
+  to { color: #FFF; }
+}
+
+/* Cards and blocks: a short 16px rise and a fade, 70ms stagger set in JS. */
+html.motion-ready .rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.7s var(--ease-motion), transform 0.7s var(--ease-motion);
+}
+html.motion-ready .rv.is-in { opacity: 1; transform: none; }
+
+/* Video thumbs scale in a little; the frame stays still. */
+html.motion-ready .reveal .tile-media:has(> video) {
+  transform: scale(1.03);
+  transition: transform 0.85s var(--ease-motion);
+}
+html.motion-ready .reveal.is-in .tile-media:has(> video) { transform: none; }
+html.motion-ready .yt-facade > img.rv-media,
+html.motion-ready figure > img.rv-media {
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.8s var(--ease-motion), transform 0.9s var(--ease-motion);
+}
+html.motion-ready .yt-facade > img.rv-media.is-in,
+html.motion-ready figure > img.rv-media.is-in,
+html.motion-ready .is-in > img.rv-media { opacity: 1; transform: none; }
+
+/* Depth: media inside a clipped frame drifts slower than the page. */
+html.motion-ready .px {
+  transform: translate3d(0, var(--py, 0px), 0) scale(1.05);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header, .site-header * { animation: none !important; transition: none !important; }
+  html.motion-ready .rv,
+  html.motion-ready .rv-media,
+  html.motion-ready .px,
+  html.motion-ready .ink-word,
+  html.motion-ready .reveal .tile-media:has(> video) {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    animation: none !important;
+    transition: none !important;
+    color: inherit;
+  }
+}
+
+/* Taps on a tile's film or photo should go to the card link, not the media. */
+.tile-media > video,
+.tile-media > img { pointer-events: none; }
